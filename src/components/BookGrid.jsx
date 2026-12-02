@@ -1,12 +1,12 @@
-import BookCard from './BookCard'
+import BookCard from './BookCard';
 
-function BookGrid({ books, onLoan }) {
+function BookGrid({ books, onLoan, onReserve }) {
   if (books.length === 0) {
     return (
       <p className="py-10 text-center text-slate-500">
-        Nenhum livro encontrado nessa categoria.
+        Nenhum livro encontrado.
       </p>
-    )
+    );
   }
 
   return (
@@ -16,10 +16,11 @@ function BookGrid({ books, onLoan }) {
           key={book.id}
           book={book}
           onLoan={() => onLoan(book.id)}
+          onReserve={() => onReserve(book)}
         />
       ))}
     </div>
-  )
+  );
 }
 
-export default BookGrid
+export default BookGrid;
